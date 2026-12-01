@@ -1,0 +1,14 @@
+<td>
+    {{item.id}}
+</td>
+<td>
+    {{item.description}}
+</td>
+<td>
+    {{item.isCompleted}}
+</td>
+@if(!item.isCompleted){
+<td>
+    <button (click)="markAsCompleted()">Mark as Completed</button>
+</td>
+}

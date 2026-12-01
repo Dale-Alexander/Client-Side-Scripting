@@ -1,0 +1,10 @@
+<!-- <input type="number" name="firstValue" [(ngModel)]="firstValue" (ngModelChange)="calculate()" />
+<input type="number" name="secondValue" [(ngModel)]="secondValue" (ngModelChange)="calculate()" />
+<p>{{result}}</p> 
+
+In the above you have to create another variable called result, make calculate return nothing but assign result to the product of firstValue and secondValue
+-->
+
+<input type="number" name="firstValue" [(ngModel)]="firstValue" />
+<input type="number" name="secondValue" [(ngModel)]="secondValue" />
+<p>{{calculate()}}</p>

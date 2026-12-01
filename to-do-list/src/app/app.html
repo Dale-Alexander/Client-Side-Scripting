@@ -1,0 +1,22 @@
+<app-header></app-header>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">Description</th>
+      <th scope="col">isCompleted</th>
+      @if(todoItems.filter(item => !item.isCompleted).length){
+      <th scope="col">Actions</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for(item of todoItems; track item.id){
+    <tr app-single-todo-item [item]="item" (itemCompleted)="onMark($event)"></tr>
+    }
+  </tbody>
+</table>
+
+<div>
+  {{completedPercentage}}%
+</div>

@@ -1,0 +1,42 @@
+<div>
+  <input type="text" name="title" [value]="newTaskTitle" (input)="onNewTaskTitle($event)" (keyup.enter)="addItem()" />
+  <input type="text" name="search" [value]="search" (input)="onSearch($event)" />
+  @for(status of ['All','Pending','Completed']; track status){
+  <button (click)="setStatus(status)" class="btn" [class.active]="status === selectedStatus">{{status}}</button>
+  }
+
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>
+        ID
+      </th>
+      <th>
+        Status
+      </th>
+      <th>
+        Description
+      </th>
+      <th>
+        Actions
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(item of getFilteredItems(); track item.id){
+    <tr>
+      <td>{{item.id}}</td>
+      <td>{{item.status}}</td>
+      <td>{{item.description}}</td>
+      <td>
+        <button (click)="toggleStatus(item)">{{item.status==='Pending' ? 'Mark as completed' : 'Mark as Pending' }}
+        </button>
+
+      </td>
+
+
+    </tr>
+    }
+  </tbody>
+</table>

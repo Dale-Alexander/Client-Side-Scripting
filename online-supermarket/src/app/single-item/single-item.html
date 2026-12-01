@@ -1,0 +1,4 @@
+<td>{{item.id}}</td>
+<td>{{item.name}}</td>
+<td>{{item.price | currency: 'EUR'}}</td>
+<td><button (click)="onBuy()" [disabled]="isBought">{{isBought ? 'Bought' : 'Buy'}}</button></td>

@@ -1,0 +1,43 @@
+<table>
+  <thead>
+    <td>
+      ID
+    </td>
+    <td>
+      First Name
+    </td>
+    <td>
+      Last Name
+    </td>
+    <td>
+      Mark
+    </td>
+    <td>
+      Grade
+    </td>
+  </thead>
+  <tbody>
+    @for(student of students;track student.idCardNumber){
+    <tr>
+      <td>
+        {{student.idCardNumber}}
+      </td>
+      <td>
+        <img [style.width.px]="50" [style.height.px]="50" [src]="student.passportPhotoUrl" />
+      </td>
+      <td>
+        {{student.firstName}}
+      </td>
+      <td>
+        {{student.lastName}}
+      </td>
+      <td>
+        {{student.mark}}
+      </td>
+      <td>
+        {{student.mark | markToGrade}}
+      </td>
+    </tr>
+    }
+  </tbody>
+</table>

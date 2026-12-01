@@ -1,0 +1,6 @@
+<p>{{birthday | date:'MMM d, y'}}</p>
+<p>{{birthday | date:'dd/MM/yyyy'}}</p>
+
+<button (click)="toggleFormat()">Toggle Date Format</button>
+<div>{{birthday | date:(isFullDate ? 'fullDate' : 'shortDate')}}</div>
+<div>{{birthday | date:'fullDate' | uppercase}}</div>

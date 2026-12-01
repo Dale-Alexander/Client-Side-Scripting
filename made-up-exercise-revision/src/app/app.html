@@ -1,0 +1,51 @@
+<label for="description">Add Task</label>
+<input type="text" name="description" id="description" [value]="newTaskTitle" (input)="onNewTaskInput($event)"
+  (keyup.enter)="addTask()" />
+
+<input type="text" placeholder="Search" name="search" [value]="searchTerm" (input)="onSearchInput($event)" />
+@for(status of ['All','Pending','Completed']; track status){
+<button class="btn btn-outline-secondary" [class.active]="status === selectedStatus"
+  (click)="setFilter(status)">{{status}}</button>
+}
+@if(filterItems().length){
+<table>
+  <thead>
+    <td>
+      ID
+    </td>
+    <td>
+      Status
+    </td>
+    <td>
+      Description
+    </td>
+    <td>
+      Actions
+    </td>
+  </thead>
+  <tbody>
+    @for(item of filterItems();track item.id){
+    <tr>
+      <td>
+        {{item.id}}
+      </td>
+      <td>
+        {{item.status}}
+      </td>
+      <td>
+        {{item.description}}
+      </td>
+      <td>
+        <button (click)="changeStatus(item)">
+          {{item.status === 'Pending' ? 'Mark as Completed' : 'Mark as Pending'}}
+        </button>
+      </td>
+    </tr>
+    }
+  </tbody>
+</table>
+}
+@else{
+<button (click)="resetFilters()">Reset Filters</button>
+}
+<p>{{completedPercentage}}</p>

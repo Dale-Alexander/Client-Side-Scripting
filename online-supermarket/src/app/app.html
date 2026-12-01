@@ -1,0 +1,20 @@
+<app-header></app-header>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">Name</th>
+      <th scope="col">Price</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(item of items; track item.id){
+    <tr app-single-item [item]="item" (itemBought)="OnItemBought($event)"></tr>
+    }
+  </tbody>
+</table>
+
+<div>
+  {{totalPrice | currency:'EUR'}}
+</div>
