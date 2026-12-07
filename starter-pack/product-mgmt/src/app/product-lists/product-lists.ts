@@ -5,9 +5,10 @@ import { LowerCasePipe } from '@angular/common';
 import { CurrencyPipe } from '@angular/common';
 import { Product } from '../dto/product_dto';
 import { ConvertToSpacesPipe } from '../pipes/convert-to-spaces-pip';
+import { StarRating } from '../star-rating/star-rating';
 @Component({
   selector: 'product-lists',
-  imports: [FormsModule, UpperCasePipe, LowerCasePipe, CurrencyPipe, ConvertToSpacesPipe],
+  imports: [FormsModule, UpperCasePipe, LowerCasePipe, CurrencyPipe, ConvertToSpacesPipe, StarRating],
   templateUrl: './product-lists.html',
   styleUrl: './product-lists.css',
 })
@@ -18,6 +19,11 @@ export class ProductLists implements OnInit{
   imageWidth: number = 40;
   imageMargin: number = 2;
   areImagesVisible: boolean = true;
+  eventMessage:string = "";
+  onNotify(message:string){
+    this.eventMessage = message;
+    console.log(message);
+  }
   getSubTitle(): string {
     return this.subTitle;
   }
